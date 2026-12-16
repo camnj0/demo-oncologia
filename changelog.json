@@ -1,0 +1,55 @@
+{
+  "web": "1.1.0",
+  "app": "1.2.0",
+  "apkUrl": null,
+  "versoes": [
+    {
+      "alvo": "web",
+      "versao": "1.1.0",
+      "data": "2026-12-16",
+      "itens": [
+        "Tarlatamabe (Imdelltra): rótulo com bolsa de 250 mL, solução estabilizante de 13 mL e vazão de 250 mL/h.",
+        "Aviso de nova versão do sistema, com a lista de novidades."
+      ]
+    },
+    {
+      "alvo": "web",
+      "versao": "1.0.0",
+      "data": "2026-12-14",
+      "itens": [
+        "Usuário da aplicação, só com acesso ao mapa, para a enfermagem (Controle de acesso).",
+        "Versão de referência: Agenda do dia, Rótulos, Mapa de produção, Regras, Gerencial e Controle de acesso."
+      ]
+    },
+    {
+      "alvo": "app",
+      "versao": "1.2.0",
+      "data": "2026-12-16",
+      "itens": [
+        "Atualização direta: o app baixa a versão nova do servidor e abre o instalador, sem precisar levar o arquivo ao tablet.",
+        "Telas 15% menores (menos zoom): cabe mais informação na tela do tablet."
+      ]
+    },
+    {
+      "alvo": "app",
+      "versao": "1.1.0",
+      "data": "2026-12-16",
+      "itens": [
+        "Aviso de nova versão do app, com a lista de novidades.",
+        "Agenda em grade com as colunas das poltronas lado a lado.",
+        "Aviso de medicamentos sem regra no canto da tela, sumindo sozinho.",
+        "Tela de Rótulo em uma folha só.",
+        "O app agora gira para a vertical.",
+        "Login com o cursor já no campo certo."
+      ]
+    },
+    {
+      "alvo": "app",
+      "versao": "1.0.0",
+      "data": "2026-12-14",
+      "itens": [
+        "Primeira versão do app para tablet Android."
+      ]
+    }
+  ]
+}
