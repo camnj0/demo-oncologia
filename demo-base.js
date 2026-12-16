@@ -9,6 +9,7 @@
     init = init || {};
     var url = typeof input === 'string' ? input : (input && input.url) || String(input);
     var u = new URL(url, document.baseURI);
+    if (u.hostname === 'demo.exemplo' && u.pathname.indexOf('/api/') < 0) return nativo(dir + 'changelog.json');
     var i = u.pathname.indexOf('/api/');
     if (i < 0 || !window.__demoRota) return nativo(input, init);
     var caminho = u.pathname.slice(i);
