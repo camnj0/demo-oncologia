@@ -33,6 +33,10 @@
     '.tour-botoes button.tour-pular{border:0;background:transparent;color:#6b7785;padding-left:0}' +
     '.demo-chip{position:fixed;left:12px;bottom:12px;z-index:99999;display:flex;align-items:center;gap:6px;background:#1f2933;color:#fff;font:600 12px/1 system-ui,sans-serif;padding:7px 8px 7px 12px;border-radius:999px;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)}' +
     '.demo-chip button{font:600 12px/1 system-ui,sans-serif;background:#0e6b57;color:#fff;border:0;border-radius:999px;padding:6px 10px;cursor:pointer}';
+  css += '.giro{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100001;background:#0f1928;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font-family:system-ui,sans-serif}' +
+    '.giro.on{display:flex}.giro-aberto #root{display:none!important}.giro-aberto{overflow-x:hidden}.giro b{font-size:19px}.giro p{margin:0;font-size:14.5px;line-height:1.5;max-width:340px;color:#cfd8e3}' +
+    '.giro .icone{font-size:54px;line-height:1;transform:rotate(90deg)}' +
+    '.giro button{font:600 13.5px system-ui,sans-serif;background:transparent;color:#cfd8e3;border:1px solid #4b5a6c;border-radius:8px;padding:9px 14px;cursor:pointer;margin-top:6px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var raiz = null, i = 0, fechado = true, tempo = null;
@@ -108,7 +112,22 @@
   });
   window.addEventListener('resize', function () { if (!fechado) { var p = PASSOS[i]; desenhar(p.alvo ? document.querySelector(p.alvo) : null); } });
 
+  var seguir = false;
+  function precisaGirar() { return !seguir && window.innerWidth < 700 && window.innerHeight > window.innerWidth; }
+  function atualizarGiro() {
+    var g = document.querySelector('.giro'); if (!g) return;
+    var antes = g.classList.contains('on'), agora = precisaGirar();
+    g.classList.toggle('on', agora); document.body.classList.toggle('giro-aberto', agora);
+    if (antes && !agora) { var visto = false; try { visto = !!sessionStorage.getItem(CHAVE); } catch (e) {} if (!visto && fechado) setTimeout(iniciar, 600); }
+  }
+  window.addEventListener('resize', atualizarGiro);
+  window.addEventListener('orientationchange', function () { setTimeout(atualizarGiro, 250); });
+
   document.addEventListener('DOMContentLoaded', function () {
+    var giro = document.createElement('div'); giro.className = 'giro';
+    giro.innerHTML = '<div class="icone">📱</div><b>Gire o aparelho</b><p>Este sistema foi feito para telas largas. Gire o celular para a horizontal, ou abra esta página no computador ou no tablet.</p><button type="button">Continuar mesmo assim</button>';
+    giro.querySelector('button').onclick = function () { seguir = true; atualizarGiro(); };
+    document.body.appendChild(giro); atualizarGiro();
     var chip = document.createElement('div'); chip.className = 'demo-chip';
     chip.innerHTML = '<span>Demonstração · dados fictícios · nada é gravado</span><button type="button">▶ Ver o tour</button>';
     chip.querySelector('button').onclick = iniciar;
@@ -116,6 +135,6 @@
     // abre sozinho uma vez por sessão, só quando a pessoa chegou pela página inicial (não por um link direto para uma tela)
     var direto = (window.__hashInicial || '').replace('#', '');
     var visto = false; try { visto = !!sessionStorage.getItem(CHAVE); } catch (e) {}
-    if (!direto && !visto) setTimeout(iniciar, 1400);
+    if (!direto && !visto && !precisaGirar()) setTimeout(iniciar, 1400);
   });
 })();
