@@ -147,6 +147,7 @@
     // abre sozinho uma vez por sessão, só quando a pessoa chegou pela página inicial (não por um link direto para uma tela)
     var direto = '';
     var visto = false; try { visto = !!sessionStorage.getItem(CHAVE); } catch (e) {}
-    if (!direto && !visto ) setTimeout(iniciar, 1400);
+    if (!direto && !visto && !(window.__giroAtivo && window.__giroAtivo())) setTimeout(iniciar, 1400);
+    window.addEventListener('demo-giro-saiu', function () { var v = false; try { v = !!sessionStorage.getItem(CHAVE); } catch (e) {} if (!v && fechado) setTimeout(iniciar, 700); });
   });
 })();
