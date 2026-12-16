@@ -4,7 +4,7 @@
 
 O front real do sistema, rodando no navegador com **dados fictícios**: dá para clicar, buscar, gerar rótulo, bipar no mapa, filtrar o gerencial e editar regras. Nada é gravado, e recarregar a página volta ao início. Ao abrir o site, um **tour guiado** de 14 passos mostra as telas; ele pode ser revisto pelo botão "Ver o tour", no canto inferior esquerdo.
 
-Em celulares e telas estreitas, o site abre automaticamente a **versão do app de tablet** (o mesmo código React Native, rodando no navegador), que se adapta ao tamanho da tela. Para forçar a versão web em qualquer tela, use `?web` no endereço.
+Em celulares e telas estreitas, o site abre automaticamente a **versão do app de tablet** (o mesmo código React Native, rodando no navegador), que se adapta ao tamanho da tela, também com o tour guiado. Para forçar a versão web em qualquer tela, use `?web` no endereço.
 
 | Tela | Abrir |
 |---|---|
